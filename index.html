@@ -22,12 +22,14 @@ header{background:var(--head);color:#fff;padding:calc(8px + env(safe-area-inset-
 .in,main{max-width:760px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center}
 h1{font-size:19px;font-weight:800}
-.right{display:grid;grid-template-columns:repeat(4,44px);gap:5px;flex:none}
-.right button{width:44px;height:34px;border-radius:17px;background:var(--card);color:var(--ink);font-weight:700;padding:0;position:relative;line-height:1}
-.right sub,.right sup{font-size:.65em}#fsDown{font-size:13px}#fsUp{font-size:16px}#addHome{font-size:10.5px;line-height:1.2}
+.right{display:grid;grid-template-columns:repeat(5,40px);gap:4px;flex:none}
+.right button{width:40px;height:34px;border-radius:17px;background:var(--card);color:var(--ink);font-weight:700;padding:0;position:relative;line-height:1}
+.right sub,.right sup{font-size:.65em}#fsDown{font-size:13px}#fsUp{font-size:16px}#addHome{font-size:9.5px;line-height:1.2;letter-spacing:-.4px}#bib{font-size:13px}#bib[aria-pressed=true]{background:var(--yellow);color:var(--yt)}
+h1{white-space:nowrap}
+@media(max-width:355px){h1{font-size:15px!important}.right{grid-template-columns:repeat(5,36px)!important;gap:3px!important}.right button{width:36px!important}.theme[aria-checked=true] .knob{left:6px!important}}
 .right button:disabled{opacity:.45}
 .theme .knob{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:light-dark(#eef1f8,#3a4256);display:grid;place-items:center;font-size:13px;transition:left .2s}
-.theme[aria-checked=true] .knob{left:14px}
+.theme[aria-checked=true] .knob{left:10px}
 [hidden]{display:none!important}
 main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 #who{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px 7px}
@@ -37,7 +39,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .mon{display:flex;align-items:center;gap:10px;padding:6px 10px}
 #yr{font-weight:700;color:var(--sub);font-size:calc(14px*var(--z));flex:none}
 #mons{display:flex;flex-wrap:wrap;gap:6px;flex:1}
-#mons button{flex:1 1 56px;min-height:36px;border-radius:12px;background:var(--bg);font-weight:800;font-size:calc(17px*var(--z))}
+#mons button{flex:1 1 40px;min-height:36px;border-radius:12px;background:var(--bg);font-weight:800;font-size:calc(17px*var(--z))}
 #mons [aria-pressed=true]{background:var(--ink);color:var(--card)}
 .wd,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .wrow{display:flex;align-items:flex-start;gap:6px}#who{flex:1}
@@ -112,7 +114,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .big main{padding-inline:0}.big #who{padding-inline:10px}.big .card{border-radius:0;border-inline:0}.big .p,.big .g,.big .q,.big .w{margin-inline:1px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><div class="top"><h1>사역자 근무표</h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><button id="addHome" hidden>홈화면<br>추가</button></div></div></div></header>
+<header><div class="in"><div class="top"><h1>사역자 근무표</h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button id="bib" aria-pressed="false" aria-label="성경 이름 전체로 보기">성경</button><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><button id="addHome" hidden>홈화면<br>추가</button></div></div></div></header>
 <main>
 <div class="wrow"><div id="who" role="group" aria-label="이름 선택"></div></div>
 <section class="card"><div class="mon"><span id="yr"></span><div id="mons" role="group" aria-label="달 선택"></div></div>
@@ -194,7 +196,8 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 const LABEL={dawn:"새벽기도",duty:"화요 당직",wed:"수요 설교",fri:"금요 담당",sat:"토요 기도자"};
 /* 성경 약자: 본문은 정식 이름으로 적어도 화면에는 약자로 나옵니다 */
 const AB=(a=>Object.fromEntries(a.flatMap((x,i)=>i%2?[]:[[x,a[i+1]]])))("창세기 창 출애굽기 출 레위기 레 민수기 민 신명기 신 여호수아 수 사사기 삿 룻기 룻 사무엘상 삼상 사무엘하 삼하 열왕기상 왕상 열왕기하 왕하 역대상 대상 역대하 대하 에스라 스 느헤미야 느 에스더 에 욥기 욥 시편 시 잠언 잠 전도서 전 아가 아 이사야 사 예레미야 렘 예레미야애가 애 에스겔 겔 다니엘 단 호세아 호 요엘 욜 아모스 암 오바댜 옵 요나 욘 미가 미 나훔 나 하박국 합 스바냐 습 학개 학 스가랴 슥 말라기 말 마태복음 마 마가복음 막 누가복음 눅 요한복음 요 사도행전 행 로마서 롬 고린도전서 고전 고린도후서 고후 갈라디아서 갈 에베소서 엡 빌립보서 빌 골로새서 골 데살로니가전서 살전 데살로니가후서 살후 디모데전서 딤전 디모데후서 딤후 디도서 딛 빌레몬서 몬 히브리서 히 야고보서 약 베드로전서 벧전 베드로후서 벧후 요한일서 요일 요한이서 요이 요한삼서 요삼 유다서 유 요한계시록 계".split(" "));
-const ab=t=>t.replace(/^([가-힣]+)(\d+)$/,(m,b,n)=>(AB[b]||b)+n);
+let full=false;try{full=localStorage.getItem("roster-bible")==="1"}catch(e){}
+const ab=t=>full?t:t.replace(/^([가-힣]+)(\d+)$/,(m,b,n)=>(AB[b]||b)+n);
 const GK=["duty","wed","fri","sat"],gi=k=>({3:1,5:2,6:3})[new Date(k+"T00:00").getDay()]||0,gl=k=>LABEL[GK[gi(k)]];
 /* 화요일 당직 기본 순서 (상황에 따라 바뀔 수 있음)
    매달 마지막 토요일 기도자는 이미영이 될 수 없음 → 걸리면 화요 당직을 앞주나 다음 주와 바꿈
@@ -281,7 +284,7 @@ function render(){
   h+=`<div class="wk ${ds.some(k=>k&&two(get(k)[0]))?"tall":""}">`+ds.map((k,j)=>{if(!k)return'<div class="d out"></div>';const[a,t,g]=get(k),de=evs(k).find(e=>e.dawn),ho=evs(k).find(e=>e.hol),big=a==="대예배";
    return`<div class="d ${j?"":"sun"} ${k===now?"today":""}" data-k="${k}" role="button" tabindex="0" aria-label="${+k.slice(5,7)}월 ${+k.slice(8)}일 일정 보기"><i><b>${+k.slice(8)}</b>${fresh(k)?'<u class="dot"></u>':""}</i>${H?`<span class="s ${ho?"h":""}">${ho?ho.name:""}</span>`:""}${box[k]?`<span class="w y2">${half(box[k].name).map(x=>`<span class="s">${esc(x)}</span>`).join("")}</span>`:SERMON[k]?`<span class="w">${(two(SERMON[k])||[SERMON[k]]).map(x=>`<span class="s">${x}</span>`).join("")}</span>`:(A?de?bar(de,k,j,last):big?`<span class="s p ${who&&!has(g,who)?"dim":""}">대예배</span>`:slot(a,"p"):"")+(T&&!big?`<span class="s t ${who&&!has(a,who)?"dim":""}">${ab(t)}</span>`:"")}${lanes.map(l=>{const o=l.find(e=>on(e,k)),t=l.some(tl)?"t2":"";return o?(tl(o)?`<span class="s ol y2">${half(o.name).map(esc).join("<br>")}</span>`:bar(o,k,j,last,t)):`<span class="s ${t}"></span>`}).join("")}${G?slot(g,j===2?"q":"g"):""}</div>`}).join("")+"</div>"}
  $("cal").innerHTML=h;
- $("add").hidden=!can;$("add").classList.toggle("on",!!me);$("add").textContent=me?"관리자 ✓":"관리자";
+ $("bib").setAttribute("aria-pressed",full);$("add").hidden=!can;$("add").classList.toggle("on",!!me);$("add").textContent=me?"관리자 ✓":"관리자";
  fit();
 }
 /* 칸보다 긴 글자는 칸 너비에 맞춰 줄임 */
@@ -365,6 +368,8 @@ $("cal").onclick=e=>{const d=e.target.closest("[data-k]");if(d)openDay(d.dataset
 $("cal").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const d=e.target.closest("[data-k]");if(d){e.preventDefault();openDay(d.dataset.k)}}};
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("pop").hidden)shut();if(!$("adm").hidden)admShut()}});
 document.addEventListener("visibilitychange",pull);setInterval(pull,60000);
+/* 성경 이름: 약자 / 전체 */
+$("bib").onclick=()=>{full=!full;try{localStorage.setItem("roster-bible",full?"1":"0")}catch(e){}render()};
 /* 화면 모드 */
 const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
 let th=null;try{th=localStorage.getItem("roster-theme")}catch(e){}
