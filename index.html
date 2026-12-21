@@ -63,7 +63,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .d+.d{border-left:1px solid var(--line)}
 .d i{font-style:normal;display:block;background:var(--sand);font-size:calc(14px*var(--z));font-weight:700;line-height:1.4;margin-bottom:2px}
 .d.out i{background:none}.d.sun i{color:var(--sun)}
-.d.today i{background:var(--ink);color:var(--card)}
+.d.today i b{position:relative}.d.today i b::after{content:"";position:absolute;left:50%;top:50%;width:1.66em;height:1.66em;transform:translate(-50%,-50%);border:2px solid #e5484d;border-radius:50%}
 .s{display:block;height:calc(20px*var(--z));line-height:calc(20px*var(--z));font-size:calc(clamp(12px,3.4vw,15px)*var(--z));white-space:nowrap;margin-bottom:2px;letter-spacing:-.4px}
 .p,.g,.q{font-weight:700;margin-inline:2px;border-radius:5px}
 .q{background:light-dark(#c9ebfd,#174a66);color:light-dark(#0b557a,#bfe7fb)}
@@ -279,7 +279,7 @@ function render(){
   const tl=e=>one(e)&&half(e.name).length>1,free=(l,e)=>l.every(o=>o.to<e.from||o.from>e.to);
   [...Y.filter(e=>!tl(e)),...Y.filter(tl)].forEach(e=>{const f=lanes.filter(l=>free(l,e)),l=(tl(e)&&f.find(l=>l.some(tl)))||f[0];l?l.push(e):lanes.push([e])});
   h+=`<div class="wk ${ds.some(k=>k&&two(get(k)[0]))?"tall":""}">`+ds.map((k,j)=>{if(!k)return'<div class="d out"></div>';const[a,t,g]=get(k),de=evs(k).find(e=>e.dawn),ho=evs(k).find(e=>e.hol),big=a==="대예배";
-   return`<div class="d ${j?"":"sun"} ${k===now?"today":""}" data-k="${k}" role="button" tabindex="0" aria-label="${+k.slice(5,7)}월 ${+k.slice(8)}일 일정 보기"><i>${+k.slice(8)}${fresh(k)?'<u class="dot"></u>':""}</i>${H?`<span class="s ${ho?"h":""}">${ho?ho.name:""}</span>`:""}${box[k]?`<span class="w y2">${half(box[k].name).map(x=>`<span class="s">${esc(x)}</span>`).join("")}</span>`:SERMON[k]?`<span class="w">${(two(SERMON[k])||[SERMON[k]]).map(x=>`<span class="s">${x}</span>`).join("")}</span>`:(A?de?bar(de,k,j,last):big?`<span class="s p ${who&&!has(g,who)?"dim":""}">대예배</span>`:slot(a,"p"):"")+(T&&!big?`<span class="s t ${who&&!has(a,who)?"dim":""}">${ab(t)}</span>`:"")}${lanes.map(l=>{const o=l.find(e=>on(e,k)),t=l.some(tl)?"t2":"";return o?(tl(o)?`<span class="s ol y2">${half(o.name).map(esc).join("<br>")}</span>`:bar(o,k,j,last,t)):`<span class="s ${t}"></span>`}).join("")}${G?slot(g,j===2?"q":"g"):""}</div>`}).join("")+"</div>"}
+   return`<div class="d ${j?"":"sun"} ${k===now?"today":""}" data-k="${k}" role="button" tabindex="0" aria-label="${+k.slice(5,7)}월 ${+k.slice(8)}일 일정 보기"><i><b>${+k.slice(8)}</b>${fresh(k)?'<u class="dot"></u>':""}</i>${H?`<span class="s ${ho?"h":""}">${ho?ho.name:""}</span>`:""}${box[k]?`<span class="w y2">${half(box[k].name).map(x=>`<span class="s">${esc(x)}</span>`).join("")}</span>`:SERMON[k]?`<span class="w">${(two(SERMON[k])||[SERMON[k]]).map(x=>`<span class="s">${x}</span>`).join("")}</span>`:(A?de?bar(de,k,j,last):big?`<span class="s p ${who&&!has(g,who)?"dim":""}">대예배</span>`:slot(a,"p"):"")+(T&&!big?`<span class="s t ${who&&!has(a,who)?"dim":""}">${ab(t)}</span>`:"")}${lanes.map(l=>{const o=l.find(e=>on(e,k)),t=l.some(tl)?"t2":"";return o?(tl(o)?`<span class="s ol y2">${half(o.name).map(esc).join("<br>")}</span>`:bar(o,k,j,last,t)):`<span class="s ${t}"></span>`}).join("")}${G?slot(g,j===2?"q":"g"):""}</div>`}).join("")+"</div>"}
  $("cal").innerHTML=h;
  $("add").hidden=!can;$("add").classList.toggle("on",!!me);$("add").textContent=me?"관리자 ✓":"관리자";
  fit();
