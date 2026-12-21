@@ -226,18 +226,18 @@ const DATA={
 const FIX=[{name:"성탄절",from:"2026-12-25",to:"2026-12-25",hol:true},
 {name:"첫삼일",from:"2027-01-07",to:"2027-01-09",dawn:true},
 {name:"특별새벽기도회",from:"2027-03-22",to:"2027-03-26",dawn:true}];
-/* 파일에 넣은 노란 일정 (앱에서 취소 못 함) */
+/* 파일에 넣은 노란 일정. 관리자가 취소하면 같은 id로 시트에 기록되어 모두에게서 사라짐 */
 const BASE=[
-{name:"말레 2차 모임",from:"2027-01-09",to:"2027-01-09"},
-{name:"집사임명",from:"2027-01-10",to:"2027-01-10"},
-{name:"유럽 성지 모임",from:"2027-01-13",to:"2027-01-13"},
-{name:"3교구 연합속회",from:"2027-01-16",to:"2027-01-16"},
-{name:"교사 임명",from:"2027-01-17",to:"2027-01-17"},
-{name:"말레 3차 모임",from:"2027-01-23",to:"2027-01-23"},
-{name:"신천장로 과정고시",from:"2027-02-13",to:"2027-02-13"},
-{name:"지방회",from:"2027-02-28",to:"2027-02-28"},
-{name:"장로 은퇴",from:"2027-03-07",to:"2027-03-07"},
-{name:"장로 취임",from:"2027-03-14",to:"2027-03-14"}];
+{id:"base-20270109",name:"말레 2차 모임",from:"2027-01-09",to:"2027-01-09"},
+{id:"base-20270110",name:"집사임명",from:"2027-01-10",to:"2027-01-10"},
+{id:"base-20270113",name:"유럽 성지 모임",from:"2027-01-13",to:"2027-01-13"},
+{id:"base-20270116",name:"3교구 연합속회",from:"2027-01-16",to:"2027-01-16"},
+{id:"base-20270117",name:"교사 임명",from:"2027-01-17",to:"2027-01-17"},
+{id:"base-20270123",name:"말레 3차 모임",from:"2027-01-23",to:"2027-01-23"},
+{id:"base-20270213",name:"신천장로 과정고시",from:"2027-02-13",to:"2027-02-13"},
+{id:"base-20270228",name:"지방회",from:"2027-02-28",to:"2027-02-28"},
+{id:"base-20270307",name:"장로 은퇴",from:"2027-03-07",to:"2027-03-07"},
+{id:"base-20270314",name:"장로 취임",from:"2027-03-14",to:"2027-03-14"}];
 /* 노란 일정: 구글 시트를 연결하면 시트 내용으로 바뀝니다 */
 let EV=[{id:"b1",name:"청년부리트릿",from:"2027-01-12",to:"2027-01-13"},
 {id:"b2",name:"말레이시아 선교",from:"2027-01-25",to:"2027-01-29"},
@@ -255,7 +255,7 @@ const has=(v,p)=>v.split("/").some(x=>x.replace("온)","").replace(/\d+$/,"").re
 let who="",m=months.find(x=>x>=now.slice(0,7))||months.at(-1);
 try{const s=localStorage.getItem("roster-who");if(PEOPLE.includes(s))who=s}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const on=(e,k)=>k>=e.from&&k<=e.to,evs=k=>[...FIX,...BASE].filter(e=>on(e,k)),yel=()=>[...BASE,...EV.filter(e=>!e.cat)];
+const on=(e,k)=>k>=e.from&&k<=e.to,evs=k=>FIX.filter(e=>on(e,k)),ALL=()=>[...EV,...BASE.filter(b=>!EV.some(e=>e.id===b.id))],yel=()=>ALL().filter(e=>!e.cat);
 /* 긴 이름은 띄어쓰기에서 두 줄로 */
 const half=t=>{const w=t.split(" ");if(w.length<2||t.length<=4)return[t];let b=1,m=99;for(let i=1;i<w.length;i++){const d=Math.max(w.slice(0,i).join(" ").length,w.slice(i).join(" ").length);if(d<m){m=d;b=i}}return[w.slice(0,b).join(" "),w.slice(b).join(" ")]};
 const one=e=>e.from===e.to;
@@ -317,13 +317,13 @@ async function pull(){if(!API||busyS||document.hidden)return;try{const j=await(a
 const kd=k=>+k.slice(5,7)+"/"+ +k.slice(8),span=e=>e.from===e.to?kd(e.from):kd(e.from)+" ~ "+kd(e.to);
 function day(){
  $("popT").textContent=`${+popK.slice(5,7)}월 ${+popK.slice(8)}일 (${"일월화수목금토"[new Date(popK+"T00:00").getDay()]})`;
- const L=popK?[...evs(popK),...EV.filter(e=>on(e,popK)&&(!e.cat||keyOf(e).some(x=>popNew.includes(x))))]:[];
+ const L=popK?[...evs(popK),...ALL().filter(e=>on(e,popK)&&(!e.cat||keyOf(e).some(x=>popNew.includes(x))))]:[];
  $("dayL").innerHTML=(DEMO?'<p class="demo">연습용 미리보기입니다. 여기서 바꾼 일정은 저장되지 않습니다.</p>':"")+(L.map(e=>`<div class="ev ${e.cat?"off":""}"><div><b>${esc(e.name)}</b><small>${span(e)}${e.cat?" · "+esc(e.cby)+" 취소":e.by?" · "+esc(e.by)+" 추가":""}</small></div>${can&&me&&e.id&&!e.cat?`<button type="button" data-c="${esc(e.id)}" class="${sure===e.id?"sure":""}">${sure===e.id?"정말 취소":"일정 취소"}</button>`:""}</div>`).join("")||(popK?'<p style="color:var(--sub)">이날은 행사 일정이 없습니다.</p>':""));
  $("form").hidden=$("save").hidden=!can||!me}
 function admin(){
  $("lf").hidden=!!me;$("in").hidden=!me;if(!me)return;
  $("inT").textContent=`${me.who}(으)로 들어와 있습니다. 달력에서 날짜를 누르면 일정을 추가하거나 취소할 수 있습니다.`;
- const H=EV.flatMap(e=>[e.at&&[e.at,e.by,"추가",e],e.cat&&[e.cat,e.cby,"취소",e]]).filter(Boolean).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,20);
+ const H=EV.flatMap(e=>[e.at&&!e.id.startsWith("base-")&&[e.at,e.by,"추가",e],e.cat&&[e.cat,e.cby,"취소",e]]).filter(Boolean).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,20);
  $("hist").innerHTML=H.map(h=>`<p>${esc(h[1])} · <b>${esc(h[3].name)}</b> (${span(h[3])}) ${h[2]}<br><small>${esc(h[0])}</small></p>`).join("")||"<p>아직 없습니다.</p>"}
 let popNew=[],back=null;
 const say=(t,ok)=>{$("msg").textContent=t;$("msg").className=ok?"ok":""};
@@ -349,7 +349,7 @@ $("form").onsubmit=async e=>{e.preventDefault();const name=$("fN").value.trim(),
  /* 다시 눌러도 두 번 들어가지 않게 같은 번호를 씀 */
  const sig=name+from+to;if(draft?.sig!==sig)draft={sig,id:"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
  if(await send({act:"add",id:draft.id,name,from,to})){draft=null;if(from.slice(0,7)!==m){m=from.slice(0,7);render()}shut()}};
-$("dayL").onclick=async e=>{const b=e.target.closest("[data-c]");if(!b)return;if(sure!==b.dataset.c){sure=b.dataset.c;day();return}if(await send({act:"cancel",id:b.dataset.c}))say("취소했습니다",true)};
+$("dayL").onclick=async e=>{const b=e.target.closest("[data-c]");if(!b)return;if(sure!==b.dataset.c){sure=b.dataset.c;day();return}const id=b.dataset.c,ba=BASE.find(x=>x.id===id);if(ba&&!EV.some(x=>x.id===id)&&!await send({act:"add",...ba}))return;if(await send({act:"cancel",id}))say("취소했습니다",true)};
 $("fF").onchange=()=>{if($("fT").value<$("fF").value)$("fT").value=$("fF").value};
 const note=(t,ok)=>{$("lm").textContent=t;$("lm").className=ok?"ok":""},admShut=()=>{$("adm").hidden=true;document.body.style.overflow="";$("add").focus()};
 $("add").onclick=()=>{note("");$("lP").value="";admin();$("adm").hidden=false;document.body.style.overflow="hidden";(me?$("admX"):$("lP")).focus()};
