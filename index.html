@@ -5,7 +5,10 @@
 <meta name="theme-color" content="#1f2f56"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="근무표">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
-<title>교역자 근무표</title>
+<meta name="description" content="새벽기도 · 당직 · 주요 일정">
+<meta property="og:type" content="website"><meta property="og:title" content="사역자 근무표"><meta property="og:description" content="새벽기도 · 당직 · 주요 일정">
+<meta property="og:url" content="https://heeje731-sketch.github.io/duty-roster/"><meta property="og:image" content="https://heeje731-sketch.github.io/duty-roster/og.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>사역자 근무표</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{color-scheme:light dark;--z:1;--bg:light-dark(#f4f5f9,#11141c);--card:light-dark(#fff,#1c212d);--head:light-dark(#1f2f56,#1a2440);--ink:light-dark(#1f2f56,#e9edf7);--sub:light-dark(#5d6780,#a7b0c5);--txt:light-dark(#4d5670,#c3cbdc);--line:light-dark(#e3e6ee,#333a4b);--pink:light-dark(#fbdedf,#5a2a32);--pinkt:light-dark(#8c2f3b,#ffc9cd);--green:light-dark(#dcf2df,#1f4a2f);--greent:light-dark(#22623a,#b9ecc6);--sand:light-dark(#fdf1de,#2f2b24);--yellow:light-dark(#ffe94d,#6b5c0c);--yt:light-dark(#4a4000,#fff3a8);--blue:light-dark(#dfe8fb,#27395f);--bluet:light-dark(#27427f,#cfdcfb);--sun:light-dark(#c23b4a,#ff8f9a);--y:light-dark(#dfe8fb,#2c3f68);--p:light-dark(#fbdedf,#5a2a32)}
@@ -105,7 +108,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .big main{padding-inline:0}.big #who{padding-inline:10px}.big .card{border-radius:0;border-inline:0}.big .p,.big .g,.big .w{margin-inline:1px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><div class="top"><h1>교역자 근무표</h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><button id="addHome" hidden>홈화면<br>추가</button></div></div></div></header>
+<header><div class="in"><div class="top"><h1>사역자 근무표</h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><button id="addHome" hidden>홈화면<br>추가</button></div></div></div></header>
 <main>
 <div class="wrow"><div id="who" role="group" aria-label="이름 선택"></div></div>
 <section class="card"><div class="mon"><span id="yr"></span><div id="mons" role="group" aria-label="달 선택"></div></div>
