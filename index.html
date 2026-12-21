@@ -70,6 +70,9 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .p{background:var(--pink);color:var(--pinkt)}.g{background:var(--green);color:var(--greent)}
 .w{display:flex;flex-direction:column;justify-content:center;height:calc(40px*var(--z) + 2px);margin:0 2px 2px;border-radius:5px;background:var(--blue);color:var(--bluet);font-weight:700}
 .w .s{height:calc(17px*var(--z));line-height:calc(17px*var(--z));margin:0}
+.y2{background:var(--yellow);color:var(--yt);font-weight:700;margin-inline:2px;border-radius:5px}
+.s.t2{height:calc(34px*var(--z));line-height:calc(34px*var(--z))}
+.tall .d>i+.w{margin-bottom:calc(14px*var(--z) + 2px)}
 .b.j{margin-left:-1px}
 .h{background:light-dark(#d9eef0,#1f4448);color:light-dark(#1d5a60,#b5e6ea);font-weight:700}
 .ol{height:calc(34px*var(--z));line-height:calc(17px*var(--z))}
@@ -223,6 +226,18 @@ const DATA={
 const FIX=[{name:"성탄절",from:"2026-12-25",to:"2026-12-25",hol:true},
 {name:"첫삼일",from:"2027-01-07",to:"2027-01-09",dawn:true},
 {name:"특별새벽기도회",from:"2027-03-22",to:"2027-03-26",dawn:true}];
+/* 파일에 넣은 노란 일정 (앱에서 취소 못 함) */
+const BASE=[
+{name:"말레 2차 모임",from:"2027-01-09",to:"2027-01-09"},
+{name:"집사임명",from:"2027-01-10",to:"2027-01-10"},
+{name:"유럽 성지 모임",from:"2027-01-13",to:"2027-01-13"},
+{name:"3교구 연합속회",from:"2027-01-16",to:"2027-01-16"},
+{name:"교사 임명",from:"2027-01-17",to:"2027-01-17"},
+{name:"말레 3차 모임",from:"2027-01-23",to:"2027-01-23"},
+{name:"신천장로 과정고시",from:"2027-02-13",to:"2027-02-13"},
+{name:"지방회",from:"2027-02-28",to:"2027-02-28"},
+{name:"장로 은퇴",from:"2027-03-07",to:"2027-03-07"},
+{name:"장로 취임",from:"2027-03-14",to:"2027-03-14"}];
 /* 노란 일정: 구글 시트를 연결하면 시트 내용으로 바뀝니다 */
 let EV=[{id:"b1",name:"청년부리트릿",from:"2027-01-12",to:"2027-01-13"},
 {id:"b2",name:"말레이시아 선교",from:"2027-01-25",to:"2027-01-29"},
@@ -240,12 +255,15 @@ const has=(v,p)=>v.split("/").some(x=>x.replace("온)","").replace(/\d+$/,"").re
 let who="",m=months.find(x=>x>=now.slice(0,7))||months.at(-1);
 try{const s=localStorage.getItem("roster-who");if(PEOPLE.includes(s))who=s}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const on=(e,k)=>k>=e.from&&k<=e.to,evs=k=>FIX.filter(e=>on(e,k)),live=k=>EV.filter(e=>!e.cat&&on(e,k));
+const on=(e,k)=>k>=e.from&&k<=e.to,evs=k=>[...FIX,...BASE].filter(e=>on(e,k)),yel=()=>[...BASE,...EV.filter(e=>!e.cat)];
+/* 긴 이름은 띄어쓰기에서 두 줄로 */
+const half=t=>{const w=t.split(" ");if(w.length<2||t.length<=4)return[t];let b=1,m=99;for(let i=1;i<w.length;i++){const d=Math.max(w.slice(0,i).join(" ").length,w.slice(i).join(" ").length);if(d<m){m=d;b=i}}return[w.slice(0,b).join(" "),w.slice(b).join(" ")]};
+const one=e=>e.from===e.to;
 /* 두 줄로 나눠 한 칸에 묶기: "온)이름" → 온라인/이름, "이름목사" → 이름/목사, "가/나" → 가/나 */
 const two=v=>v.includes("/")?v.split("/"):v.startsWith("온)")?["온라인",v.slice(2)]:/.목사$/.test(v)?[v.slice(0,-2).trim(),"목사"]:null;
 function slot(v,c){if(!v)return'<span class="s"></span>';if(v==="-")return`<span class="s t ${who?"dim":""}">-</span>`;const on=two(v);return`<span class="s ${c} ${on?"ol":""} ${who&&!has(v,who)?"dim":""}">${on?on.join("<br>"):v}</span>`}
-function bar(e,k,dow,last){const left=Math.round((new Date(e.to+"T00:00")-new Date(k+"T00:00"))/864e5)+1,n=Math.min(left,7-dow,last-k.slice(8)+1),st=k===e.from||dow===0||k.endsWith("-01");
- return`<span class="s b ${e.dawn?"k":"y"} ${st?"":"j"}">${st?`<em style="width:${n*100}%">${esc(e.name)}</em>`:""}</span>`}
+function bar(e,k,dow,last,t=""){const left=Math.round((new Date(e.to+"T00:00")-new Date(k+"T00:00"))/864e5)+1,n=Math.min(left,7-dow,last-k.slice(8)+1),st=k===e.from||dow===0||k.endsWith("-01");
+ return`<span class="s b ${e.dawn?"k":"y"} ${st?"":"j"} ${t}">${st?`<em style="width:${n*100}%">${esc(e.name)}</em>`:""}</span>`}
 function render(){
  $("who").innerHTML=["",...PEOPLE].map(p=>`<button data-p="${p}" aria-pressed="${p===who}">${p||"전체"}</button>`).join("");
  const[y,mo]=m.split("-").map(Number),last=new Date(y,mo,0).getDate();
@@ -256,9 +274,13 @@ function render(){
   const ds=[...Array(7)].map((_,j)=>s+j).map(n=>n<1||n>last?null:m+"-"+String(n).padStart(2,0));
   const sm=ds.some(k=>SERMON[k]),A=sm||ds.some(k=>k&&(get(k)[0]||evs(k).some(e=>e.dawn))),T=sm||ds.some(k=>k&&get(k)[1]),G=ds.some(k=>k&&get(k)[2]),H=ds.some(k=>k&&evs(k).some(e=>e.hol));
   /* 겹치는 일정은 줄을 나눠서 */
-  const lanes=[],wk=ds.filter(Boolean);EV.filter(e=>!e.cat&&wk.some(k=>on(e,k))).sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:a.to>b.to?-1:1).forEach(e=>{const l=lanes.find(l=>l.every(o=>o.to<e.from||o.from>e.to));l?l.push(e):lanes.push([e])});
+  const lanes=[],wk=ds.filter(Boolean),box={};
+  /* 새벽기도가 없는 날의 하루 일정은 빈자리에 넣어 달력이 길어지지 않게 */
+  const Y=yel().filter(e=>wk.some(k=>on(e,k))).sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:a.to>b.to?-1:1).filter(e=>{const k=e.from;if(A&&T&&one(e)&&!box[k]&&!SERMON[k]&&!get(k)[0]&&!get(k)[1]&&!evs(k).some(x=>x.dawn||x.hol)){box[k]=e;return false}return true});
+  const tl=e=>one(e)&&half(e.name).length>1,free=(l,e)=>l.every(o=>o.to<e.from||o.from>e.to);
+  [...Y.filter(e=>!tl(e)),...Y.filter(tl)].forEach(e=>{const f=lanes.filter(l=>free(l,e)),l=(tl(e)&&f.find(l=>l.some(tl)))||f[0];l?l.push(e):lanes.push([e])});
   h+=`<div class="wk ${ds.some(k=>k&&two(get(k)[0]))?"tall":""}">`+ds.map((k,j)=>{if(!k)return'<div class="d out"></div>';const[a,t,g]=get(k),de=evs(k).find(e=>e.dawn),ho=evs(k).find(e=>e.hol),big=a==="대예배";
-   return`<div class="d ${j?"":"sun"} ${k===now?"today":""}" data-k="${k}" role="button" tabindex="0" aria-label="${+k.slice(5,7)}월 ${+k.slice(8)}일 일정 보기"><i>${+k.slice(8)}${fresh(k)?'<u class="dot"></u>':""}</i>${H?`<span class="s ${ho?"h":""}">${ho?ho.name:""}</span>`:""}${SERMON[k]?`<span class="w">${(two(SERMON[k])||[SERMON[k]]).map(x=>`<span class="s">${x}</span>`).join("")}</span>`:(A?de?bar(de,k,j,last):big?`<span class="s p ${who&&!has(g,who)?"dim":""}">대예배</span>`:slot(a,"p"):"")+(T&&!big?`<span class="s t ${who&&!has(a,who)?"dim":""}">${ab(t)}</span>`:"")}${lanes.map(l=>{const o=l.find(e=>on(e,k));return o?bar(o,k,j,last):'<span class="s"></span>'}).join("")}${G?slot(g,j===2?"q":"g"):""}</div>`}).join("")+"</div>"}
+   return`<div class="d ${j?"":"sun"} ${k===now?"today":""}" data-k="${k}" role="button" tabindex="0" aria-label="${+k.slice(5,7)}월 ${+k.slice(8)}일 일정 보기"><i>${+k.slice(8)}${fresh(k)?'<u class="dot"></u>':""}</i>${H?`<span class="s ${ho?"h":""}">${ho?ho.name:""}</span>`:""}${box[k]?`<span class="w y2">${half(box[k].name).map(x=>`<span class="s">${esc(x)}</span>`).join("")}</span>`:SERMON[k]?`<span class="w">${(two(SERMON[k])||[SERMON[k]]).map(x=>`<span class="s">${x}</span>`).join("")}</span>`:(A?de?bar(de,k,j,last):big?`<span class="s p ${who&&!has(g,who)?"dim":""}">대예배</span>`:slot(a,"p"):"")+(T&&!big?`<span class="s t ${who&&!has(a,who)?"dim":""}">${ab(t)}</span>`:"")}${lanes.map(l=>{const o=l.find(e=>on(e,k)),t=l.some(tl)?"t2":"";return o?(tl(o)?`<span class="s ol y2">${half(o.name).map(esc).join("<br>")}</span>`:bar(o,k,j,last,t)):`<span class="s ${t}"></span>`}).join("")}${G?slot(g,j===2?"q":"g"):""}</div>`}).join("")+"</div>"}
  $("cal").innerHTML=h;
  $("add").hidden=!can;$("add").classList.toggle("on",!!me);$("add").textContent=me?"관리자 ✓":"관리자";
  fit();
