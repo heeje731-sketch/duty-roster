@@ -22,11 +22,11 @@ header{background:var(--head);color:#fff;padding:calc(13px + env(safe-area-inset
 .in,main{max-width:760px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center}
 h1{line-height:1.12;letter-spacing:-.3px;font-size:23px;font-weight:800}
-.right{display:flex;gap:6px;flex:none}
+.right{display:grid;grid-template-columns:repeat(3,50px);gap:6px;flex:none}
 .right button{width:50px;height:38px;border-radius:19px;background:var(--card);color:var(--ink);font-weight:700;padding:0;position:relative;line-height:1}
 .right sub,.right sup{font-size:.65em}#fsDown{font-size:13px}#fsUp{font-size:16px}#bib{font-size:14px}#bib[aria-pressed=true]{background:var(--yellow);color:var(--yt)}
 h1{white-space:nowrap}h1 img{display:block}
-@media(max-width:355px){h1{font-size:20px!important}.right{grid-template-columns:repeat(4,46px)!important;gap:3px!important}.right button{width:44px!important}.right{gap:4px!important}.theme[aria-checked=true] .knob{left:13px!important}.theme .knob{left:3px!important}}
+@media(max-width:355px){h1{font-size:20px!important}.right{grid-template-columns:repeat(4,46px)!important;gap:3px!important}.right{grid-template-columns:repeat(4,46px)!important}.right button{width:46px!important}.theme[aria-checked=true] .knob{left:13px!important}.theme .knob{left:3px!important}}
 .right button:disabled{opacity:.45}
 .theme .knob{position:absolute;top:5px;left:5px;width:28px;height:28px;border-radius:50%;background:light-dark(#eef1f8,#3a4256);display:grid;place-items:center;font-size:13px;transition:left .2s}
 .theme[aria-checked=true] .knob{left:17px}
@@ -98,7 +98,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .b em{font-style:normal;overflow:hidden;text-overflow:ellipsis;position:absolute;left:0;top:0;text-align:center;z-index:1}
 .dim{opacity:.07}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:0 6px 0 12px}
-#addHome{font-size:11px!important;line-height:1.15!important;background:#1f6fe5!important;color:#fff!important}
+#addHome{flex:none;min-height:32px;padding:0 12px;font-size:13px!important;border-radius:17px;background:#1f6fe5;color:#fff;font-weight:700;font-size:13px;line-height:1.15}
 #vwB{font-size:13px}#vwB.on::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid var(--card)}
 .big #who{gap:4px;padding-inline:6px 0}.big .wrow{padding-right:6px}
 @media(max-width:355px){#addHome,.big #addHome{width:52px;padding:0 3px;font-size:11px}#who{gap:4px!important}#who button{padding:0 8px}#vwB{padding:0 7px}}
@@ -132,9 +132,9 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .big main{padding-inline:0}.big #who{padding-inline:10px}.big .card{border-radius:0;border-inline:0}.big .p,.big .g,.big .q,.big .w{margin-inline:1px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><div class="top"><h1><img src="logo.png" alt="사역자 일정" width="64" height="54"></h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button id="vwB" aria-haspopup="dialog">설정</button><button id="addHome" hidden>홈화면<br>추가</button></div></div></div></header>
+<header><div class="in"><div class="top"><h1><img src="logo.png" alt="사역자 일정" width="64" height="54"></h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button id="vwB" aria-haspopup="dialog">설정</button></div></div></div></header>
 <main>
-<div class="wrow"></div>
+<div class="wrow"><button id="addHome" hidden>홈화면 추가 방법</button></div>
 <section class="card"><div class="mon"><span id="yr"></span><div id="mons" role="group" aria-label="달 선택"></div></div>
 <div class="wd"><span>주일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="cal"></div><div class="foot"><p>관리자만 일정 추가·제거 가능합니다</p><button id="add" hidden>관리자</button></div></section>
 </main><div class="sheet" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden><div class="box">
