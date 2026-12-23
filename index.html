@@ -22,8 +22,8 @@ header{background:var(--head);color:#fff;padding:calc(13px + env(safe-area-inset
 .in,main{max-width:760px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center}
 h1{line-height:1.12;letter-spacing:-.3px;font-size:23px;font-weight:800}
-.right{display:grid;grid-template-columns:repeat(3,50px);gap:6px;flex:none}
-.right button{width:50px;height:38px;border-radius:19px;background:var(--card);color:var(--ink);font-weight:700;padding:0;position:relative;line-height:1}
+.right{display:grid;grid-template-columns:repeat(4,46px);gap:5px;flex:none}
+.right button{width:46px;height:38px;border-radius:19px;background:var(--card);color:var(--ink);font-weight:700;padding:0;position:relative;line-height:1}
 .right sub,.right sup{font-size:.65em}#fsDown{font-size:13px}#fsUp{font-size:16px}#bib{font-size:14px}#bib[aria-pressed=true]{background:var(--yellow);color:var(--yt)}
 h1{white-space:nowrap}h1 img{display:block}
 @media(max-width:355px){h1{font-size:20px!important}.right{grid-template-columns:repeat(4,46px)!important;gap:3px!important}.right{grid-template-columns:repeat(4,46px)!important}.right button{width:46px!important}.theme[aria-checked=true] .knob{left:13px!important}.theme .knob{left:3px!important}}
@@ -76,6 +76,23 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 @media(max-width:370px){.cg{gap:6px}.cg button{font-size:13px;padding:4px 3px;gap:4px;letter-spacing:-.3px}}
 .cg button i{flex:none;width:11px;height:11px;border-radius:3px}
 .cg [aria-pressed=true]{background:var(--ink);color:var(--card);text-decoration:none;border-color:transparent}
+.abx{padding-top:14px}
+.abs{position:sticky;top:-14px;background:var(--bg);padding:10px 0 6px;z-index:2}
+#abP,#abQ{font:inherit;font-size:17px;width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#abP:focus,#abQ:focus{outline:none;border-color:#1f6fe5}
+#abM{min-height:22px;font-weight:700;color:var(--pinkt);font-size:15px;margin:8px 2px}
+#abN{font-size:14px;color:var(--sub);margin:8px 2px 2px;min-height:20px}
+.pc{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px;border:1px solid var(--line)}
+.pc h4{margin:0 0 6px;font-size:18px;font-weight:800;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pc h4 small{font-size:14px;font-weight:700;color:var(--sub)}
+.pc dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 8px;margin:0;font-size:15.5px;line-height:1.45}
+.pc dt{color:var(--sub);font-weight:700}.pc dd{margin:0;overflow-wrap:anywhere}
+.pc a{color:#1f6fe5;font-weight:700;text-decoration:none}
+.pc dd.cp{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cb{flex:none;min-height:30px;padding:0 10px;border-radius:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:13px}
+.cb.done{background:#1f6fe5;color:#fff;border-color:transparent}
+.cb.all{display:block;width:100%;min-height:40px;margin-top:10px;border-radius:12px;font-size:14px}
+.pc mark{background:var(--yellow);color:inherit;border-radius:3px;padding:0 1px}
 #vwN{display:flex;flex-wrap:wrap;gap:8px}#vwN button{min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);font-weight:700;font-size:15px;background:var(--card);color:var(--sub);text-decoration:line-through}
 #vwN [aria-pressed=true]{background:var(--ink);color:var(--card);text-decoration:none;border-color:transparent}
 #cal{touch-action:pan-y pinch-zoom}
@@ -105,7 +122,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .dim{opacity:.07}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:0 6px 0 12px}
 #addHome{flex:none;min-height:32px;padding:0 12px;font-size:13px!important;border-radius:17px;background:#1f6fe5;color:#fff;font-weight:700;font-size:13px;line-height:1.15}
-#vwB{font-size:13px}#vwB.on::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid var(--card)}
+#vwB{font-size:13px}#abB{font-size:12px;letter-spacing:-.5px}#vwB.on::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid var(--card)}
 .big #who{gap:4px;padding-inline:6px 0}.big .wrow{padding-right:6px}
 @media(max-width:355px){#addHome,.big #addHome{width:52px;padding:0 3px;font-size:11px}#who{gap:4px!important}#who button{padding:0 8px}#vwB{padding:0 7px}}
 .foot p{font-size:calc(13px*var(--z));color:var(--sub)}
@@ -138,7 +155,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .big main{padding-inline:0}.big #who{padding-inline:10px}.big .card{border-radius:0;border-inline:0}.big .p,.big .g,.big .q,.big .w{margin-inline:1px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><div class="top"><h1><img src="logo.png" alt="사역자 일정" width="64" height="54"></h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button id="vwB" aria-haspopup="dialog">설정</button></div></div></div></header>
+<header><div class="in"><div class="top"><h1><img src="logo.png" alt="사역자 일정" width="64" height="54"></h1><div class="right"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button><button id="abB" aria-haspopup="dialog">주소록</button><button id="vwB" aria-haspopup="dialog">설정</button></div></div></div></header>
 <main>
 <div class="wrow"><button id="addHome" hidden>홈화면 추가 방법</button></div>
 <section class="card"><div class="mon"><span id="yr"></span><div id="mons" role="group" aria-label="달 선택"></div></div>
@@ -155,6 +172,11 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 <p id="lm" role="status"></p><button class="go" id="lgo">들어가기</button></form>
 <div id="in" hidden><p class="lead" id="inT"></p><button type="button" class="go" id="out">관리자 나가기</button>
 <details class="hist" open><summary>최근 바뀐 내용</summary><div id="hist"></div></details></div></div></div>
+<div class="sheet" id="ab" role="dialog" aria-modal="true" aria-labelledby="abT" hidden><div class="box abx">
+<div class="shHead"><h2 id="abT">주소록</h2><button class="x" id="abX" aria-label="닫기">✕</button></div>
+<form id="abLock" hidden autocomplete="off"><p class="vd" style="margin:14px 0 8px">처음 한 번만 주소록 비밀번호를 넣어 주세요. 이 폰에서는 다음부터 바로 열립니다.</p><input id="abP" type="password" inputmode="numeric" aria-label="주소록 비밀번호" placeholder="비밀번호"><p id="abM" role="status"></p><button class="go" id="abGo">열기</button></form>
+<div class="abs" id="abS"><input id="abQ" type="search" placeholder="이름, 전화번호, 주소, 나무로 찾기" autocomplete="off" enterkeyhint="search" aria-label="주소록 검색"><p id="abN" role="status"></p></div>
+<div id="abL"></div><p id="abOut" hidden style="text-align:center;margin:18px 0 4px"><button type="button" id="abForget" class="cb">이 폰에서 주소록 잠그기</button></p></div></div>
 <div class="sheet" id="vw" role="dialog" aria-modal="true" aria-labelledby="vwT" hidden><div class="box">
 <div class="shHead"><h2 id="vwT">설정</h2><button class="x" id="vwX" aria-label="닫기">✕</button></div>
 <div class="vh"><span>보이는 항목</span></div><div id="vwC"></div><div class="vh"><span>이름</span><label class="all"><input type="checkbox" id="aN">모두</label></div><p class="vd">표시된 이름만 나옵니다</p><div id="vwN"></div>
@@ -419,6 +441,39 @@ $("vwB").onclick=()=>{vDraw();$("vw").hidden=false;document.body.style.overflow=
 $("vwX").onclick=vShut;$("vwOk").onclick=vShut;$("vw").onclick=e=>{if(e.target===$("vw"))vShut()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("vw").hidden)vShut()});
 vDraw();
+/* ===== 주소록 ===== */
+let AB_DATA=null; /* 미리보기에서만 미리 채워짐. 실제 앱은 비밀번호 확인 뒤 구글 시트에서 불러옴 */
+{
+const nz=t=>String(t).toLowerCase().replace(/[\s\-().,/]/g,"");
+const hl=(t,q)=>{t=String(t||"");if(!q)return esc(t);const raw=[...t],key=raw.map(c=>nz(c)),flat=key.join("");const i=flat.indexOf(q);if(i<0)return esc(t);
+ let o="",n=0,on=false;raw.forEach((c,j)=>{const st=n>=i&&n<i+q.length&&key[j];if(st&&!on){o+="<mark>";on=true}if(!st&&on&&key[j]){o+="</mark>";on=false}o+=esc(c);n+=key[j].length});return o+(on?"</mark>":"")};
+const tel=(t,h)=>String(t).split(/\s*\/\s*/).filter(Boolean).map(x=>{const d=x.replace(/[^\d]/g,"");return d.length>=9?`<a href="tel:${d}">${h(x)}</a>`:h(x)});
+function abDraw(){const q=nz($("abQ").value),L=AB_DATA||[];
+ if(!q){$("abN").textContent=`모두 ${L.length}명 · 이름이나 번호를 입력하세요`;$("abL").innerHTML="";return}
+ const R=L.filter(p=>p.some(v=>nz(v).includes(q)));$("abN").textContent=R.length?`${R.length}명`:"찾는 분이 없습니다";
+ abR=R.slice(0,60);$("abL").innerHTML=abR.map(([n,j,t,a,g,sp,f],ix)=>{const h=x=>hl(x,q);
+  const ex=[g&&h(g),sp&&"배우자 "+h(sp),f&&"가족 "+h(f)].filter(Boolean).join("<br>");
+  return `<article class="pc"><h4>${h(n)}${j?`<small>${esc(j)}</small>`:""}</h4><dl><dt>전화</dt><dd class="cp"><span>${t?tel(t,h).join(" · "):"-"}</span>${t?`<button type="button" class="cb" data-i="${ix}" data-f="t">복사</button>`:""}</dd><dt>주소</dt><dd class="cp"><span>${a?h(a):"-"}</span>${a?`<button type="button" class="cb" data-i="${ix}" data-f="a">복사</button>`:""}</dd><dt>기타</dt><dd>${ex||"-"}</dd></dl><button type="button" class="cb all" data-i="${ix}" data-f="all">전부 복사</button></article>`}).join("")+(R.length>60?`<p class="vd" style="margin-top:10px">60명까지 보여 줍니다. 더 자세히 입력해 주세요.</p>`:"")}
+let abR=[];
+const cpy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();return ok}};
+$("abL").onclick=async e=>{const b=e.target.closest(".cb");if(!b)return;const[n,j,t,a,g,sp,f]=abR[+b.dataset.i];
+ const nm=`${n}${j?" "+j:""}`,txt=b.dataset.f==="t"?`${nm} ${t}`:b.dataset.f==="a"?`${nm} ${a}`:[`${n}${j?" "+j:""}`,t&&"전화: "+t,a&&"주소: "+a,g&&"소속: "+g,sp&&"배우자: "+sp,f&&"가족: "+f].filter(Boolean).join("\n");
+ const ok=await cpy(txt),o=b.textContent;b.textContent=ok?"복사됨":"복사 안 됨";b.classList.toggle("done",ok);setTimeout(()=>{b.textContent=o;b.classList.remove("done")},1500)};
+$("abQ").addEventListener("input",abDraw);
+const abShut=()=>{$("ab").hidden=true;document.body.style.overflow="";$("abB").focus()};
+const abKey="roster-abpw",abGet=()=>{try{return localStorage.getItem(abKey)||""}catch(e){return""}},abSet=v=>{try{v?localStorage.setItem(abKey,v):localStorage.removeItem(abKey)}catch(e){}};
+const abView=()=>{const open=!!AB_DATA;$("abLock").hidden=open;$("abS").hidden=!open;$("abL").hidden=!open;$("abOut").hidden=!open||DEMO;if(open){abDraw();setTimeout(()=>$("abQ").focus(),50)}else setTimeout(()=>$("abP").focus(),50)};
+async function abLoad(pw){if(DEMO)return{ok:true,people:window.AB_DEMO||[]};try{return await(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({act:"ab",pw})})).json()}catch(e){return{ok:false,msg:"인터넷 연결을 확인하고 다시 해 주세요"}}}
+$("abB").onclick=async()=>{$("ab").hidden=false;document.body.style.overflow="hidden";
+ if(!AB_DATA&&abGet()){$("abLock").hidden=true;$("abS").hidden=false;$("abN").textContent="불러오는 중입니다…";const j=await abLoad(abGet());if(j.ok)AB_DATA=j.people;else{if(j.auth)abSet("");$("abM").textContent=j.msg||""}}
+ abView()};
+$("abLock").onsubmit=async e=>{e.preventDefault();const pw=$("abP").value.trim();if(!pw){$("abM").textContent="비밀번호를 넣어 주세요";return}
+ $("abGo").disabled=true;$("abM").textContent="";const j=await abLoad(pw);$("abGo").disabled=false;
+ if(!j.ok){$("abM").textContent=j.msg||"열지 못했습니다";return}AB_DATA=j.people;if(!DEMO)abSet(pw);$("abP").value="";abView()};
+$("abForget").onclick=()=>{abSet("");AB_DATA=null;$("abQ").value="";abView()};
+$("abX").onclick=abShut;$("ab").onclick=e=>{if(e.target===$("ab"))abShut()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ab").hidden)abShut()});
+}
 /* 화면 모드 */
 const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
 let th=null;try{localStorage.removeItem("roster-theme")}catch(e){} /* 화면 밝기는 폰 설정을 따름 */
