@@ -85,6 +85,11 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 .pc{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px;border:1px solid var(--line)}
 .pc h4{margin:0 0 6px;font-size:18px;font-weight:800;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .pc h4 small{font-size:14px;font-weight:700;color:var(--sub)}
+.pc.hasph{display:grid;grid-template-columns:76px 1fr;column-gap:12px}.pc.hasph>.cb.all{grid-column:1/-1}
+.phb{cursor:zoom-in;width:76px;height:95px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--bg);grid-row:span 2;align-self:start}
+.phb img{width:100%;height:100%;object-fit:cover;display:block}.phb img:not([src]){visibility:hidden}
+#phv{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:20px;font-weight:800}
+#phv[hidden]{display:none}#phv img{width:min(82vw,340px);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .pc dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 8px;margin:0;font-size:15.5px;line-height:1.45}
 .pc dt{color:var(--sub);font-weight:700}.pc dd{margin:0;overflow-wrap:anywhere}
 .pc a{color:#1f6fe5;font-weight:700;text-decoration:none}
@@ -172,6 +177,7 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 <p id="lm" role="status"></p><button class="go" id="lgo">들어가기</button></form>
 <div id="in" hidden><p class="lead" id="inT"></p><button type="button" class="go" id="out">관리자 나가기</button>
 <details class="hist" open><summary>최근 바뀐 내용</summary><div id="hist"></div></details></div></div></div>
+<div id="phv" hidden role="dialog" aria-label="사진 크게 보기"><img alt=""><span></span><small style="font-size:14px;font-weight:600;opacity:.75">아무 곳이나 누르면 닫힙니다</small></div>
 <div class="sheet" id="ab" role="dialog" aria-modal="true" aria-labelledby="abT" hidden><div class="box abx">
 <div class="shHead"><h2 id="abT">주소록</h2><button class="x" id="abX" aria-label="닫기">✕</button></div>
 <form id="abLock" hidden autocomplete="off"><p class="vd" style="margin:14px 0 8px">처음 한 번만 주소록 비밀번호를 넣어 주세요. 이 폰에서는 다음부터 바로 열립니다.</p><input id="abP" type="password" inputmode="numeric" aria-label="주소록 비밀번호" placeholder="비밀번호"><p id="abM" role="status"></p><button class="go" id="abGo">열기</button></form>
@@ -448,15 +454,21 @@ const nz=t=>String(t).toLowerCase().replace(/[\s\-().,/]/g,"");
 const hl=(t,q)=>{t=String(t||"");if(!q)return esc(t);const raw=[...t],key=raw.map(c=>nz(c)),flat=key.join("");const i=flat.indexOf(q);if(i<0)return esc(t);
  let o="",n=0,on=false;raw.forEach((c,j)=>{const st=n>=i&&n<i+q.length&&key[j];if(st&&!on){o+="<mark>";on=true}if(!st&&on&&key[j]){o+="</mark>";on=false}o+=esc(c);n+=key[j].length});return o+(on?"</mark>":"")};
 const tel=(t,h)=>String(t).split(/\s*\/\s*/).filter(Boolean).map(x=>{const d=x.replace(/[^\d]/g,"");return d.length>=9?`<a href="tel:${d}">${h(x)}</a>`:h(x)});
+const AB_PH={};let abPhBusy=false;
+const abPhFill=()=>document.querySelectorAll("#abL .phb").forEach(b=>{const k=b.dataset.pk,u=AB_PH[k];if(u){const im=b.querySelector("img");if(im.getAttribute("src")!==u)im.src=u}else if(k in AB_PH){b.closest(".pc").classList.remove("hasph");b.remove()}});
+async function abPhLoad(){abPhFill();const need=[...new Set([...document.querySelectorAll("#abL .phb")].map(b=>b.dataset.pk).filter(k=>!(k in AB_PH)))].slice(0,30);if(!need.length||abPhBusy)return;abPhBusy=true;
+ try{let m={};if(DEMO)need.forEach(k=>m[k]=(window.AB_PHOTO||{})[k]||"");else{const j=await(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({act:"photo",pw:abGet(),keys:need})})).json();m=j.ok?j.photos||{}:{};if(!j.ok)need.forEach(k=>m[k]="")}
+  need.forEach(k=>AB_PH[k]=m[k]||"")}catch(e){}abPhBusy=false;abPhFill();if(document.querySelector("#abL .phb")&&[...document.querySelectorAll("#abL .phb")].some(b=>!(b.dataset.pk in AB_PH)))abPhLoad()}
+$("phv").onclick=()=>{$("phv").hidden=true};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("phv").hidden){e.stopPropagation();$("phv").hidden=true}},true);
 function abDraw(){const q=nz($("abQ").value),L=AB_DATA||[];
  if(!q){$("abN").textContent=`모두 ${L.length}명 · 이름이나 번호를 입력하세요`;$("abL").innerHTML="";return}
- const R=L.filter(p=>p.some(v=>nz(v).includes(q)));$("abN").textContent=R.length?`${R.length}명`:"찾는 분이 없습니다";
- abR=R.slice(0,60);$("abL").innerHTML=abR.map(([n,j,t,a,g,sp,f],ix)=>{const h=x=>hl(x,q);
+ const R=L.filter(p=>p.slice(0,7).some(v=>nz(v).includes(q)));$("abN").textContent=R.length?`${R.length}명`:"찾는 분이 없습니다";
+ abR=R.slice(0,60);$("abL").innerHTML=abR.map(([n,j,t,a,g,sp,f,pk],ix)=>{const h=x=>hl(x,q);
   const ex=[g&&h(g),sp&&"배우자 "+h(sp),f&&"가족 "+h(f)].filter(Boolean).join("<br>");
-  return `<article class="pc"><h4>${h(n)}${j?`<small>${esc(j)}</small>`:""}</h4><dl><dt>전화</dt><dd class="cp"><span>${t?tel(t,h).join(" · "):"-"}</span>${t?`<button type="button" class="cb" data-i="${ix}" data-f="t">복사</button>`:""}</dd><dt>주소</dt><dd class="cp"><span>${a?h(a):"-"}</span>${a?`<button type="button" class="cb" data-i="${ix}" data-f="a">복사</button>`:""}</dd><dt>기타</dt><dd>${ex||"-"}</dd></dl><button type="button" class="cb all" data-i="${ix}" data-f="all">전부 복사</button></article>`}).join("")+(R.length>60?`<p class="vd" style="margin-top:10px">60명까지 보여 줍니다. 더 자세히 입력해 주세요.</p>`:"")}
+  return `<article class="pc${pk?" hasph":""}">${pk?`<button type="button" class="phb" data-pk="${esc(pk)}" data-n="${esc(n)}" aria-label="${esc(n)} 사진 크게 보기"><img alt=""></button>`:""}<div><h4>${h(n)}${j?`<small>${esc(j)}</small>`:""}</h4><dl><dt>전화</dt><dd class="cp"><span>${t?tel(t,h).join(" · "):"-"}</span>${t?`<button type="button" class="cb" data-i="${ix}" data-f="t">복사</button>`:""}</dd><dt>주소</dt><dd class="cp"><span>${a?h(a):"-"}</span>${a?`<button type="button" class="cb" data-i="${ix}" data-f="a">복사</button>`:""}</dd><dt>기타</dt><dd>${ex||"-"}</dd></dl></div><button type="button" class="cb all" data-i="${ix}" data-f="all">전부 복사</button></article>`}).join("")+(R.length>60?`<p class="vd" style="margin-top:10px">60명까지 보여 줍니다. 더 자세히 입력해 주세요.</p>`:"");abPhLoad()}
 let abR=[];
 const cpy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();return ok}};
-$("abL").onclick=async e=>{const b=e.target.closest(".cb");if(!b)return;const[n,j,t,a,g,sp,f]=abR[+b.dataset.i];
+$("abL").onclick=async e=>{const pb=e.target.closest(".phb");if(pb){const im=pb.querySelector("img");if(!im.src)return;$("phv").querySelector("img").src=im.src;$("phv").querySelector("span").textContent=pb.dataset.n;$("phv").hidden=false;return}const b=e.target.closest(".cb");if(!b)return;const[n,j,t,a,g,sp,f]=abR[+b.dataset.i];
  const nm=`${n}${j?" "+j:""}`,txt=b.dataset.f==="t"?`${nm} ${t}`:b.dataset.f==="a"?`${nm} ${a}`:[`${n}${j?" "+j:""}`,t&&"전화: "+t,a&&"주소: "+a,g&&"소속: "+g,sp&&"배우자: "+sp,f&&"가족: "+f].filter(Boolean).join("\n");
  const ok=await cpy(txt),o=b.textContent;b.textContent=ok?"복사됨":"복사 안 됨";b.classList.toggle("done",ok);setTimeout(()=>{b.textContent=o;b.classList.remove("done")},1500)};
 $("abQ").addEventListener("input",abDraw);
