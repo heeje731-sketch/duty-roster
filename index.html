@@ -83,10 +83,11 @@ main{padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
 #abM{min-height:22px;font-weight:700;color:var(--pinkt);font-size:15px;margin:8px 2px}
 #abN{font-size:14px;color:var(--sub);margin:8px 2px 2px;min-height:20px}
 .pc{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px;border:1px solid var(--line)}
-.pc h4{margin:0 0 6px;font-size:18px;font-weight:800;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.pc h4 small{font-size:14px;font-weight:700;color:var(--sub)}
-.pc.hasph{display:grid;grid-template-columns:76px 1fr;column-gap:12px}.pc.hasph>.cb.all{grid-column:1/-1}
-.phb{cursor:zoom-in;width:76px;height:95px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--bg);grid-row:span 2;align-self:start}
+.pc h4{margin:0 0 6px;font-size:25px;font-weight:800;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pc h4 small{font-size:16px;font-weight:700;color:var(--sub)}
+.pch{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.pcn{min-width:0}.pcn h4{margin:0}
+.pcs{margin:4px 0 0;font-size:14px;color:var(--sub);font-weight:600;line-height:1.4}
+.phb{cursor:zoom-in;flex:none;width:76px;height:95px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--bg)}
 .phb{position:relative}.phb img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s}.phb.ok img{opacity:1}
 .pht{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.3;text-align:center}.phb.ok .pht{display:none}
 .spin{width:18px;height:18px;border:2.5px solid var(--line,#ccd);border-top-color:#2563eb;border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
@@ -468,12 +469,12 @@ function abDraw(){const q=nz($("abQ").value),L=AB_DATA||[];
  if(!q){$("abN").textContent=`모두 ${L.length}명 · 이름이나 번호를 입력하세요`;$("abL").innerHTML="";return}
  const R=L.filter(p=>p.slice(0,7).some(v=>nz(v).includes(q)));$("abN").textContent=R.length?`${R.length}명`:"찾는 분이 없습니다";
  abR=R.slice(0,60);$("abL").innerHTML=abR.map(([n,j,t,a,g,sp,f,pk],ix)=>{const h=x=>hl(x,q);
-  const ex=[g&&h(g),sp&&"배우자 "+h(sp),f&&"가족 "+h(f)].filter(Boolean).join("<br>");
-  return `<article class="pc hasph">${pk?`<button type="button" class="phb" data-pk="${esc(pk)}" data-n="${esc(n)}" aria-label="${esc(n)} 사진 크게 보기"><img alt=""><span class="pht"><i class="spin"></i>불러오는 중</span></button>`:`<div class="phb none"><span class="pht">사진<br>없음</span></div>`}<div><h4>${h(n)}${j?`<small>${esc(j)}</small>`:""}</h4><dl><dt>전화</dt><dd class="cp"><span>${t?tel(t,h).join(" · "):"-"}</span>${t?`<button type="button" class="cb" data-i="${ix}" data-f="t">복사</button>`:""}</dd><dt>주소</dt><dd class="cp"><span>${a?h(a):"-"}</span>${a?`<button type="button" class="cb" data-i="${ix}" data-f="a">복사</button>`:""}</dd><dt>기타</dt><dd>${ex||"-"}</dd></dl></div><button type="button" class="cb all" data-i="${ix}" data-f="all">전부 복사</button></article>`}).join("")+(R.length>60?`<p class="vd" style="margin-top:10px">60명까지 보여 줍니다. 더 자세히 입력해 주세요.</p>`:"");abPhLoad()}
+  const sub=[g&&h(g),sp&&"배우자 "+h(sp)].filter(Boolean).join(" · ");
+  return `<article class="pc"><div class="pch">${pk?`<button type="button" class="phb" data-pk="${esc(pk)}" data-n="${esc(n)}" aria-label="${esc(n)} 사진 크게 보기"><img alt=""><span class="pht"><i class="spin"></i>불러오는 중</span></button>`:`<div class="phb none"><span class="pht">사진<br>없음</span></div>`}<div class="pcn"><h4>${h(n)}${j?`<small>${esc(j)}</small>`:""}</h4>${sub?`<p class="pcs">${sub}</p>`:""}</div></div><dl><dt>전화</dt><dd class="cp"><span>${t?tel(t,h).join(" · "):"-"}</span>${t?`<button type="button" class="cb" data-i="${ix}" data-f="t">복사</button>`:""}</dd><dt>주소</dt><dd class="cp"><span>${a?h(a):"-"}</span>${a?`<button type="button" class="cb" data-i="${ix}" data-f="a">복사</button>`:""}</dd><dt>자녀</dt><dd>${f?h(f):"-"}</dd></dl><button type="button" class="cb all" data-i="${ix}" data-f="all">전부 복사</button></article>`}).join("")+(R.length>60?`<p class="vd" style="margin-top:10px">60명까지 보여 줍니다. 더 자세히 입력해 주세요.</p>`:"");abPhLoad()}
 let abR=[];
 const cpy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();return ok}};
 $("abL").onclick=async e=>{const pb=e.target.closest(".phb.ok");if(pb){const im=pb.querySelector("img");if(!im.src)return;$("phv").querySelector("img").src=im.src;$("phv").querySelector("span").textContent=pb.dataset.n;$("phv").hidden=false;return}const b=e.target.closest(".cb");if(!b)return;const[n,j,t,a,g,sp,f]=abR[+b.dataset.i];
- const nm=`${n}${j?" "+j:""}`,txt=b.dataset.f==="t"?`${nm} ${t}`:b.dataset.f==="a"?`${nm} ${a}`:[`${n}${j?" "+j:""}`,t&&"전화: "+t,a&&"주소: "+a,g&&"소속: "+g,sp&&"배우자: "+sp,f&&"가족: "+f].filter(Boolean).join("\n");
+ const nm=`${n}${j?" "+j:""}`,txt=b.dataset.f==="t"?`${nm} ${t}`:b.dataset.f==="a"?`${nm} ${a}`:[`${n}${j?" "+j:""}`,t&&"전화: "+t,a&&"주소: "+a,g&&"소속: "+g,sp&&"배우자: "+sp,f&&"자녀: "+f].filter(Boolean).join("\n");
  const ok=await cpy(txt),o=b.textContent;b.textContent=ok?"복사됨":"복사 안 됨";b.classList.toggle("done",ok);setTimeout(()=>{b.textContent=o;b.classList.remove("done")},1500)};
 $("abQ").addEventListener("input",abDraw);
 const abShut=()=>{$("ab").hidden=true;document.body.style.overflow="";$("abB").focus()};
